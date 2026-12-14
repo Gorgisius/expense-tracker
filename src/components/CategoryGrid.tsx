@@ -17,9 +17,10 @@ const CATEGORY_BUDGETS: Record<CategoryName, number> = {
 
 type CategoryGridProps = {
     expenses: Expense[];
+    onSelectCategory: (category: CategoryName) => void;
 }
 
-export function CategoryGrid({expenses}: CategoryGridProps){
+export function CategoryGrid({expenses, onSelectCategory}: CategoryGridProps){
     return(
         <div className="grid grid-cols-2 grid-rows-2 gap-4 mt-5">
             {CATEGORIES.map((category) => {
@@ -36,10 +37,12 @@ export function CategoryGrid({expenses}: CategoryGridProps){
 
                 return(
                     <CategoryCard
+                        key={category}
                         category={category}
                         totalAmount={totalAmount}
                         budget={CATEGORY_BUDGETS[category]}
                         lastExpense={lastExpense}
+                        onAddClick={() => onSelectCategory(category)}
                     />
                 )
             })}

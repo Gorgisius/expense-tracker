@@ -1,10 +1,12 @@
 import { Header } from './components/Header'
 import { RecentExpenses } from './components/RecentExpenses';
 import { CategoryGrid } from './components/CategoryGrid';
+import { AddExpenseModal } from './components/AddExpenseModal';
 
-import type { Expense } from './types/expense';
+import { useState } from 'react';
+import type { CategoryName, Expense } from './types/expense';
 
-const expenses: Expense[] = [
+const INITIAL_EXPENSES: Expense[] = [
   { id: '1', 
     title: 'Starbucks', 
     category: "Coffee",
@@ -22,10 +24,14 @@ const expenses: Expense[] = [
     date: 'Dec 5',}
 ]
 
+
 export function App() {
+  
+  const [expenses, setExpenses] = useState<Expense[]>(INITIAL_EXPENSES);
+  const [selectedCategory, setSelectedCategory] = useState<CategoryName | null>(null);
 
   return (
-    <div className="min-h-screen bg-gray-100 flex justify-center py-6 px-4">
+    <div className="min-h-screen bg-gray-400 flex justify-center py-6 px-4">
       <div className="w-full max-w-md rounded-3xl border-4 border-gray-900 bg-white p-6 shadow-lg">
         <Header
           userName="user"
@@ -34,12 +40,22 @@ export function App() {
         />
 
         <RecentExpenses
-          expenses={expenses}
+          expenses={expenses.slice(0, 3)}
         />
 
         <CategoryGrid
           expenses={expenses}
+          onSelectCategory={setSelectedCategory}
         />
+
+        {selectedCategory && (
+          <AddExpenseModal
+            category={selectedCategory}
+            onClose={() => setSelectedCategory(null)}
+            onAddExpense={(newExpense) => setExpenses((prev) => [newExpense, ...prev])}
+          />
+        )}
+
       </div>
     </div>
   );

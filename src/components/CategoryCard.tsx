@@ -7,14 +7,18 @@ type CategoryCardProps = {
     totalAmount: number;
     budget: number;
     lastExpense?: Expense;
+    onAddClick: () => void;
 }
 
-export function CategoryCard({ category, totalAmount, budget, lastExpense}: CategoryCardProps) {
+
+
+export function CategoryCard({ category, totalAmount, budget, lastExpense, onAddClick}: CategoryCardProps) {
+
     return(
         <div className='border rounded-2xl p-3'>
             <div className='flex justify-between items-center'>
                 {renderCategoryIcon(category, 30, 'border rounded-md p-1')}
-                <button className='h-max items-center justify-center rounded-full shadow-md border transition hover:bg-gray-200 active:scale-95'>
+                <button onClick={onAddClick} className='p-1 h-max items-center justify-center rounded-full shadow-md border transition hover:bg-gray-200'>
                     <Plus size='1rem'/>
                 </button>
             </div>
