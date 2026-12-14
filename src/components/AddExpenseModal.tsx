@@ -14,7 +14,7 @@ export function AddExpenseModal({category, onClose, onAddExpense}: AddExpenseMod
     const [amount, setAmount] = useState<string>('');
     
     const isValid = title.trim().length > 0 && Number(amount) > 0;
-    const inputEl = useRef(null);
+    const inputEl = useRef<HTMLInputElement>(null);
 
     const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
         if (e.target === e.currentTarget){
