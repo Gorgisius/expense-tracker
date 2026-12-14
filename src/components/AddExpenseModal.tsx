@@ -23,7 +23,7 @@ export function AddExpenseModal({category, onClose, onAddExpense}: AddExpenseMod
     }
 
     useEffect(() => {
-        inputEl.current.focus();
+        inputEl.current?.focus();
     }, []);
 
     useEffect(() => {
