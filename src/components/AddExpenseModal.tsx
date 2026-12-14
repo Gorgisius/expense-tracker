@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import type { CategoryName, Expense } from "../types/expense"
 
 type AddExpenseModalProps = {
@@ -14,6 +14,17 @@ export function AddExpenseModal({category, onClose, onAddExpense}: AddExpenseMod
     const [amount, setAmount] = useState<string>('');
     
     const isValid = title.trim().length > 0 && Number(amount) > 0;
+    const inputEl = useRef(null);
+
+    const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (e.target === e.currentTarget){
+            onClose();
+        }
+    }
+
+    useEffect(() => {
+        inputEl.current.focus();
+    }, []);
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -51,7 +62,7 @@ export function AddExpenseModal({category, onClose, onAddExpense}: AddExpenseMod
 
 
     return(
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4">
+        <div onClick={handleBackdropClick} className="fixed inset-0 bg-black/50 flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl p-6 w-full max-w-xs">
                 <form onSubmit={handleSubmit}>
 
@@ -64,6 +75,7 @@ export function AddExpenseModal({category, onClose, onAddExpense}: AddExpenseMod
                             value={title} 
                             onChange={(e) => setTitle(e.target.value)} 
                             placeholder="" 
+                            ref={inputEl}
                             className="w-full border rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-black" />
                     </div>
 
